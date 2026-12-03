@@ -1,0 +1,109 @@
+### 1. Registrar usuario
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Federico Test",
+  "email": "fede.test@example.com",
+  "password": "Password123!"
+}
+
+### 2. Verificar email
+GET http://localhost:3000/api/auth/verify-email?token=9c2974f95ed809937e37f778a0da0defe8750ace03387d7e1388b6ffce56b482
+
+### 3. Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "fede.test@example.com",
+  "password": "Password123!"
+}
+
+### 4. Perfil protegido
+GET http://localhost:3000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+### 5. Crear cancha (protegida)
+POST http://localhost:3000/api/courts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+{
+  "name": "Cancha 1 - Fútbol 5",
+  "sport": "futbol_5",
+  "surface": "cesped_sintetico",
+  "hourly_rate": 35000
+}
+
+### 6. Listar todas las canchas (pública)
+GET http://localhost:3000/api/courts
+
+### 7. Filtrar canchas por deporte y estado
+GET http://localhost:3000/api/courts?sport=futbol_5&is_active=true
+
+### 8. Obtener cancha por ID
+GET http://localhost:3000/api/courts/1
+
+### 9. Actualizar cancha (protegida)
+PUT http://localhost:3000/api/courts/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+{
+  "hourly_rate": 38000,
+  "is_active": true
+}
+
+### 10. Eliminar cancha (protegida)
+DELETE http://localhost:3000/api/courts/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+### 11. Crear reserva (protegida)
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+{
+  "court_id": 1,
+  "booking_date": "2026-12-10",
+  "start_time": "18:00",
+  "end_time": "19:00"
+}
+
+
+### 12. Probar reserva superpuesta en mismo horario (debe devolver 409)
+POST http://localhost:3000/api/bookings
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+{
+  "court_id": 1,
+  "booking_date": "2026-12-10",
+  "start_time": "18:30",
+  "end_time": "19:30"
+}
+
+
+### 13. Listar todas las reservas (protegida)
+GET http://localhost:3000/api/bookings
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+
+### 14. Filtrar reservas por cancha y fecha (protegida)
+GET http://localhost:3000/api/bookings?court_id=1&booking_date=2026-12-10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+
+### 15. Obtener reserva por ID (protegida)
+GET http://localhost:3000/api/bookings/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+
+### 16. Cancelar reserva (protegida)
+PATCH http://localhost:3000/api/bookings/1/cancel
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
+
+### 17. Consultar disponibilidad por cancha y fecha (protegida)
+GET http://localhost:3000/api/bookings/availability?court_id=1&date=2026-12-10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzAzNjQzLCJleHAiOjE3OTY5MDg0NDN9.gUWueOIAuaE--E_WlrZW2YglrsaNi2THs-uM8_4KzkM
